@@ -8,41 +8,39 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0a0e14",
-        panel: "#0f1620",
-        panel2: "#131c28",
-        line: "#1e2b3a",
-        muted: "#8aa0b5",
-        accent: "#34d399",
-        accentDim: "#10b981",
-        warn: "#fbbf24",
-        info: "#60a5fa",
+        // controlled-document / certificate-of-analysis palette
+        paper: "#F3EFE4",
+        paper2: "#EAE4D4",
+        ink: "#16150F",
+        ink2: "#3A372C",
+        faint: "#6B6655",
+        rule: "#CBC3AE",
+        seal: "#2C5F4F", // QC approval green (harmonizes with photo frame)
+        sealDeep: "#1E463A",
+        stamp: "#9E3328", // oxidized "approved" red, used only for the stamp
       },
       fontFamily: {
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
-        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
+      letterSpacing: {
+        label: "0.22em",
       },
       keyframes: {
-        blink: {
-          "0%, 49%": { opacity: "1" },
-          "50%, 100%": { opacity: "0" },
+        stampIn: {
+          "0%": { opacity: "0", transform: "rotate(-18deg) scale(2.4)" },
+          "60%": { opacity: "1", transform: "rotate(-13deg) scale(0.92)" },
+          "100%": { opacity: "1", transform: "rotate(-13deg) scale(1)" },
         },
-        fillBar: {
-          from: { width: "0%" },
-        },
-        floatUp: {
-          from: { opacity: "0", transform: "translateY(16px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        pulseDot: {
-          "0%, 100%": { opacity: "1", transform: "scale(1)" },
-          "50%": { opacity: "0.4", transform: "scale(0.85)" },
+        drawRule: {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
         },
       },
       animation: {
-        blink: "blink 1s step-end infinite",
-        floatUp: "floatUp 0.6s ease-out both",
-        pulseDot: "pulseDot 1.8s ease-in-out infinite",
+        stampIn: "stampIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both",
+        drawRule: "drawRule 0.9s ease-out both",
       },
     },
   },

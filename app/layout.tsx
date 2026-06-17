@@ -1,39 +1,47 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Inter } from "next/font/google";
+import { Fraunces, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { profile } from "@/lib/profile";
 import "./globals.css";
 
-const mono = JetBrains_Mono({
+const display = Fraunces({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-display",
   display: "swap",
+  axes: ["opsz"],
 });
 
-const sans = Inter({
+const sans = Hanken_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.title}`,
+  title: `${profile.name} - ${profile.title}`,
   description:
-    "Quality Engineer (CSQA) specializing in verification & validation for pharma and medical devices. Seeking full-time roles with H1B sponsorship; open to relocating anywhere in the US.",
+    "Quality engineer (CSQA) specializing in verification & validation for pharmaceutical and medical-device products. Seven years across regulated quality systems. Open to relocating anywhere in the US.",
   keywords: [
     "Quality Engineer",
     "CSQA",
     "Verification and Validation",
     "V&V",
     "Medical Device Quality",
-    "Pharma Quality",
-    "H1B sponsorship",
+    "Pharmaceutical Quality",
     "Altium Designer",
     "OrCAD",
+    "Quality Assurance",
   ],
   openGraph: {
-    title: `${profile.name} — ${profile.title}`,
+    title: `${profile.name} - ${profile.title}`,
     description:
-      "Verification & validation engineer in life sciences. Open to full-time roles with H1B sponsorship, anywhere in the US.",
+      "Verification & validation engineer in life sciences. Seven years of regulated quality work. Open to full-time roles anywhere in the US.",
     type: "website",
   },
 };
@@ -44,7 +52,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${mono.variable} ${sans.variable}`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+    >
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

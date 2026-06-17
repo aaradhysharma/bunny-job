@@ -1,49 +1,54 @@
-import { Nav } from "@/components/Nav";
+import { Masthead } from "@/components/Masthead";
 import { Hero } from "@/components/Hero";
-import { Metrics } from "@/components/Metrics";
-import { Section } from "@/components/Section";
-import { Skills } from "@/components/Skills";
-import { Experience } from "@/components/Experience";
-import { Contact } from "@/components/Contact";
+import { SpecStrip } from "@/components/SpecStrip";
+import { DocSection } from "@/components/DocSection";
+import { Matrix } from "@/components/Matrix";
+import { RecordLog } from "@/components/RecordLog";
+import { SignOff } from "@/components/SignOff";
 import { about, profile } from "@/lib/profile";
 
 export default function Home() {
   return (
     <main>
-      <Nav />
+      <Masthead />
       <Hero />
-      <Metrics />
+      <SpecStrip />
 
-      <Section id="about" index="01" title="About">
-        <div className="card p-6 sm:p-8">
-          <div className="space-y-4">
+      <DocSection id="scope" no="01" title="Scope">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-4 lg:grid-cols-12">
+          <p className="label lg:col-span-3">Summary of work</p>
+          <div className="space-y-4 lg:col-span-9">
             {about.map((p, i) => (
-              <p key={i} className="text-base leading-relaxed text-muted">
+              <p
+                key={i}
+                className="max-w-2xl text-lg leading-relaxed text-ink2 first:text-ink"
+              >
                 {p}
               </p>
             ))}
           </div>
         </div>
-      </Section>
+      </DocSection>
 
-      <Section id="skills" index="02" title="Coverage">
-        <Skills />
-      </Section>
+      <DocSection id="matrix" no="02" title="Competency Matrix">
+        <Matrix />
+      </DocSection>
 
-      <Section id="experience" index="03" title="Pipeline">
-        <Experience />
-      </Section>
+      <DocSection id="record" no="03" title="Experience Record">
+        <RecordLog />
+      </DocSection>
 
-      <Section id="contact" index="04" title="Contact">
-        <Contact />
-      </Section>
+      <DocSection id="signoff" no="04" title="Sign-Off">
+        <SignOff />
+      </DocSection>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-6 font-mono text-xs text-muted">
-          <span>
-            © {new Date().getFullYear()} {profile.name}
+      <footer>
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-6">
+          <span className="label">
+            {profile.docNo} &middot; Rev {profile.rev} &middot;{" "}
+            {new Date().getFullYear()} {profile.name}
           </span>
-          <span className="text-accent">all checks passed ✓</span>
+          <span className="label">End of document</span>
         </div>
       </footer>
     </main>

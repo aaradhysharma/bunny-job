@@ -1,15 +1,24 @@
-# Sindhuja Rao — Portfolio
+# Sindhuja Rao - Portfolio
 
-A QA-themed portfolio site for **Sindhuja Rao**, Quality Engineer (CSQA), specializing in
-verification & validation (V&V) for pharma and medical devices. The site signals that she is
-seeking **full-time roles with H1B sponsorship** and is **open to relocating anywhere in the US**.
+A portfolio site for **Sindhuja Rao**, Quality Engineer (CSQA), specializing in
+verification & validation (V&V) for pharmaceutical and medical-device products.
 
-The design uses a "test-runner / coverage dashboard" theme that is unique and directly relevant
-to a quality engineering audience.
+## Design concept
+
+The site is themed as a **controlled quality document / certificate of analysis** -
+the kind of document Sindhuja works with every day. It is a deliberate move away from
+the generic "AI portfolio" look:
+
+- Editorial paper-and-ink palette (no dark-mode neon, no purple/blue SaaS gradient).
+- Distinctive type: **Fraunces** (display serif), **Hanken Grotesk** (body), **IBM Plex Mono** (labels) - no Inter/Geist.
+- Document masthead with a table-of-contents index instead of a standard SaaS navbar.
+- Asymmetric editorial hero with a personnel ID card and an animated QC approval stamp.
+- Skills shown as a real **competency matrix** (not invented percentage bars).
+- Experience presented as an **experience record log**, contact as a **sign-off** block.
 
 ## Stack
 
-- [Next.js 15](https://nextjs.org/) (App Router) + TypeScript
+- [Next.js 16](https://nextjs.org/) (App Router) + TypeScript
 - [Tailwind CSS](https://tailwindcss.com/)
 - Deployed on [Vercel](https://vercel.com/)
 
@@ -30,12 +39,11 @@ npm run start
 ## Deploy
 
 ```bash
-vercel           # preview
-vercel --prod    # production
+vercel --prod
 ```
 
 ## Content
 
-All profile content lives in [`lib/profile.ts`](lib/profile.ts) — edit there to update the
-summary, skills, experience, and contact details. The downloadable resume is at
-[`public/resume.pdf`](public/resume.pdf).
+All profile content lives in [`lib/profile.ts`](lib/profile.ts). The downloadable resume
+is [`public/resume.pdf`](public/resume.pdf) and the photo is
+[`public/sindhuja.jpg`](public/sindhuja.jpg) - swap either file to update the site.
