@@ -9,7 +9,10 @@ const index = [
 
 export function Masthead() {
   return (
-    <header className="sticky top-0 z-50 border-b border-ink bg-paper/95 backdrop-blur">
+    <header
+      data-track-section="masthead"
+      className="sticky top-0 z-50 border-b border-ink bg-paper/95 backdrop-blur"
+    >
       <div className="mx-auto max-w-5xl px-5">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2.5">
           <a href="#top" className="leading-tight">

@@ -5,6 +5,7 @@ import { DocSection } from "@/components/DocSection";
 import { Matrix } from "@/components/Matrix";
 import { RecordLog } from "@/components/RecordLog";
 import { SignOff } from "@/components/SignOff";
+import { TrackingSetting } from "@/components/TrackingSetting";
 import { about, profile } from "@/lib/profile";
 
 export default function Home() {
@@ -42,12 +43,13 @@ export default function Home() {
         <SignOff />
       </DocSection>
 
-      <footer>
+      <footer data-track-section="footer">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-6">
           <span className="label">
             {profile.docNo} &middot; Rev {profile.rev} &middot;{" "}
             {new Date().getFullYear()} {profile.name}
           </span>
+          <TrackingSetting />
           <span className="label">End of document</span>
         </div>
       </footer>
