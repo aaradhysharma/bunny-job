@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { ClickTracker } from "@/components/ClickTracker";
 import { profile } from "@/lib/profile";
 import "./globals.css";
 
@@ -56,7 +57,10 @@ export default function RootLayout({
       lang="en"
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        <ClickTracker />
+      </body>
     </html>
   );
 }
